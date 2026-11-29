@@ -6,6 +6,45 @@
     <title data-i18n="mapsPageTitle">Maps - US Lolbeans server Web</title>
     <link rel="icon" type="image/png" href="images/download.png">
     <link rel="stylesheet" href="css/styles.css?v=20261107-button-hover-v6">
+    <style>
+        .map-group {
+            margin-top: 36px;
+            text-align: left;
+        }
+        .map-group-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .map-group-title h3 {
+            margin: 0;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+        .map-tag {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            opacity: 0.8;
+        }
+        .map-group-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .map-group-list .button-link {
+            margin: 0;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+        }
+    </style>
 </head>
 <body class="maps-page">
 
@@ -37,13 +76,44 @@
                 <p data-i18n="mapMissingLogic2">So if you want to play them, you will have to add the game logic yourself</p>
                 <p data-i18n="mapMissingLogic3">IE: Kill areas &amp; Checkpoints</p>
                 <p data-i18n="mapMissingLogic4">Also more are coming im just lazy</p>
+                <p data-i18n="mapMissingLogic5">Note from GD: PCbudgie goat is giving non br maps</p>
             </div>
+
+            <!-- BR maps -->
             <a class="button-link" href="maps/BeaconBay-v8.lol" download>Download BeaconBay-v8.lol</a>
             <a class="button-link" href="maps/EscapeTsunami-v1.lol" download>Download EscapeTsunami-v1.lol</a>
             <a class="button-link" href="maps/NeonCity-v1.lol" download>Download NeonCity-v1.lol</a>
             <a class="button-link" href="maps/PolarPath-v2.lol" download>Download PolarPath-v2.lol</a>
             <a class="button-link" href="maps/SplashDash-v2.lol" download>Download SplashDash-v2.lol</a>
             <a class="button-link" href="maps/CircusContest-v1.lol" download>Download CircusContest-v1.lol</a>
+
+            <!-- Non BR maps -->
+            <div class="map-group">
+                <div class="map-group-title">
+                    <span class="map-tag">Tag</span>
+                </div>
+                <div class="map-group-list">
+                    <a class="button-link" href="maps/Color%20City.lol" download>Color City.lol</a>
+                    <a class="button-link" href="maps/cuntstruction.lol" download>cuntstruction.lol</a>
+                    <a class="button-link" href="maps/Super%20Market.lol" download>Super Market.lol</a>
+                    <a class="button-link" href="maps/Teleport%20City.lol" download>Teleport City.lol</a>
+                </div>
+            </div>
+
+            <!-- Lobbies -->
+            <div class="map-group">
+                <div class="map-group-title">
+                    <span class="map-tag">Lobbies</span>
+                </div>
+                <div class="map-group-list">
+                    <a class="button-link" href="maps/ball%20drop%20new.lol" download>ball drop new.lol</a>
+                    <a class="button-link" href="maps/Basketball%20lobby.lol" download>Basketball lobby.lol</a>
+                    <a class="button-link" href="maps/Christmas%20lobby.lol" download>Christmas lobby.lol</a>
+                    <a class="button-link" href="maps/lounge.lol" download>lounge.lol</a>
+                    <a class="button-link" href="maps/WarmupBallDrops-v3.2.glb" download>WarmupBallDrops-v3.2.glb</a>
+                </div>
+            </div>
+
             <div class="maps-how-to">
                 <h2 data-i18n="howToUseHeader">HOW TO USE</h2>
                 <div class="maps-how-to-steps">
