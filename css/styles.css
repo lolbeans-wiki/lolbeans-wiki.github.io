@@ -2810,3 +2810,14 @@ body::before {
         height: auto !important;
     }
 }
+.maps-page .map-practice-preview {
+  position: static;
+  margin: 60px auto 0;
+  text-align: center;
+}
+
+.maps-page .map-practice-preview img {
+  width: 90%;
+  max-width: 1200px;
+  height: auto;
+}
