@@ -101,6 +101,8 @@ const FUN_FACTS = [
     { image: null, text: `Apperently a player named "CheepSkipper" was the first to discover b-hop? HUH?!` },
     { image: null, text: `https://www.youtube.com/watch?v=gxLdOLgBIQ8 this is the most popular lolbeans video as far as I know, surpassing over 230k views!` },
     { image: null, text: `Black angel is so lame and overused? HUH?!` },
+     { image: null, text: `"I will nuke the entirety of canda" -Goat Feesh` },
+      { image: null, text: `Never mess with fidh` },
 ];
 
 const COOKIE_MESSAGES = [
