@@ -225,9 +225,10 @@
 
     <section class="home-suggestions" aria-labelledby="home-suggestions-title">
         <h2 id="home-suggestions-title">Have a suggestion?</h2>
-        <form id="home-suggestion-form" class="home-suggestion-form" action="https://formsubmit.co/ajax/edwin.dimov33@gmail.com" method="POST">
+        <form id="home-suggestion-form" class="home-suggestion-form" action="https://formsubmit.co/edwin.dimov33@gmail.com" method="POST">
             <input type="hidden" name="_subject" value="Website suggestion">
             <input type="hidden" name="_template" value="table">
+            <input id="home-suggestion-next" type="hidden" name="_next" value="">
             <input class="home-suggestion-honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
             <input class="home-suggestion-input" id="home-suggestion-input" type="text" name="suggestion" placeholder="type a suggestion" aria-label="Website suggestion" required>
             <button class="home-suggestion-send" id="home-suggestion-send" type="submit">Send</button>
@@ -257,12 +258,19 @@
             const input = document.getElementById('home-suggestion-input');
             const sendButton = document.getElementById('home-suggestion-send');
             const status = document.getElementById('home-suggestion-status');
+            const nextInput = document.getElementById('home-suggestion-next');
             const cooldownKey = 'homeSuggestionCooldownUntil';
             const cooldownDuration = 60 * 60 * 1000;
             let cooldownTimer = null;
             let sending = false;
             let storageAvailable = true;
-            let submissionConfirmed = false;
+            let submissionConfirmed = new URLSearchParams(window.location.search).get('suggestion') === 'sent';
+
+            if (submissionConfirmed) {
+                const returnUrl = new URL(window.location.href);
+                returnUrl.searchParams.delete('suggestion');
+                window.history.replaceState(null, '', returnUrl.toString());
+            }
 
             function disableForStorageError(error) {
                 storageAvailable = false;
@@ -307,6 +315,7 @@
                     }
 
                     input.disabled = false;
+                    input.readOnly = false;
                     sendButton.disabled = false;
                     status.textContent = '';
                     submissionConfirmed = false;
@@ -329,61 +338,50 @@
 
             if (storageAvailable) updateCooldown();
 
-            form.addEventListener('submit', async (event) => {
-                event.preventDefault();
-                if (!storageAvailable || sending) return;
+            form.addEventListener('submit', (event) => {
+                if (!storageAvailable || sending) {
+                    event.preventDefault();
+                    return;
+                }
 
                 updateCooldown();
-                if (input.disabled) return;
+                if (input.disabled) {
+                    event.preventDefault();
+                    return;
+                }
 
                 const suggestion = input.value.trim();
                 if (!suggestion) {
+                    event.preventDefault();
                     status.textContent = 'Please enter a suggestion first.';
                     input.focus();
                     return;
                 }
 
                 sending = true;
-                input.disabled = true;
                 sendButton.disabled = true;
                 status.textContent = 'Sending suggestion...';
-
-                const payload = Object.fromEntries(new FormData(form).entries());
-                payload.suggestion = suggestion;
-
                 try {
-                    const response = await fetch(form.action, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Accept': 'application/json'
-                        },
-                        body: JSON.stringify(payload)
-                    });
-                    const result = await response.json();
-                    if (!response.ok || (result.success !== true && result.success !== 'true')) {
-                        throw new Error(typeof result.message === 'string' ? result.message : `Request failed with status ${response.status}.`);
-                    }
-
-                    try {
-                        localStorage.setItem(cooldownKey, String(Date.now() + cooldownDuration));
-                    } catch (error) {
-                        sending = false;
-                        disableForStorageError(error);
-                        return;
-                    }
-
-                    sending = false;
-                    submissionConfirmed = true;
-                    input.value = '';
-                    updateCooldown();
+                    localStorage.setItem(cooldownKey, String(Date.now() + cooldownDuration));
                 } catch (error) {
                     sending = false;
-                    input.disabled = false;
-                    sendButton.disabled = false;
-                    status.textContent = 'Could not send your suggestion. Please try again.';
-                    console.error('Suggestion submission failed.', error);
+                    event.preventDefault();
+                    disableForStorageError(error);
+                    return;
                 }
+
+                const returnUrl = new URL(window.location.href);
+                if (returnUrl.protocol === 'https:' || returnUrl.protocol === 'http:') {
+                    returnUrl.searchParams.set('suggestion', 'sent');
+                    nextInput.value = returnUrl.toString();
+                }
+                input.value = suggestion;
+                input.readOnly = true;
+            });
+
+            window.addEventListener('pageshow', () => {
+                sending = false;
+                updateCooldown();
             });
         })();
     </script>
