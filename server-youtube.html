@@ -18,9 +18,16 @@
 
         .youtube-videos {
             width: min(1200px, 100%);
-            height: min(680px, calc(100vh - 220px));
-            min-height: 240px;
-            overflow-y: auto;
+        }
+
+        .server-video {
+            box-sizing: border-box;
+            width: 100%;
+            margin-bottom: 20px;
+            padding: 12px;
+            border: 1px solid #333333;
+            border-radius: 6px;
+            background: #111111;
         }
 
         .youtube-videos video {
@@ -29,8 +36,19 @@
             height: auto;
             aspect-ratio: 16 / 9;
             object-fit: contain;
-            margin: 0 auto 16px;
             background: #000000;
+        }
+
+        .server-video-title {
+            margin: 12px 0 0;
+            font-size: 1.1rem;
+            overflow-wrap: anywhere;
+        }
+
+        .server-video-date {
+            margin: 5px 0 0;
+            color: #aaaaaa;
+            font-size: 0.875rem;
         }
     </style>
 </head>
@@ -42,18 +60,34 @@
         <button id="posts-tab" class="tab-button youtube-tab" type="button" role="tab" aria-selected="false" aria-controls="posts-panel" tabindex="-1">Posts</button>
     </div>
     <section id="videos-panel" class="youtube-videos" role="tabpanel" aria-labelledby="videos-tab">
-        <video controls playsinline preload="metadata">
-            <source src="videos/US LOLBEANS SERVER WEB TRAILER!!! (1).mp4" type="video/mp4">
-        </video>
-        <video controls playsinline preload="none">
-            <source src="videos/Week 3 and 4 Report, Royal Rumble competition US LOLbeans server.mp4" type="video/mp4">
-        </video>
-        <video controls playsinline preload="none">
-            <source src="videos/𝗨𝗦 𝗟𝗢𝗟𝗕𝗲𝗮𝗻𝘀 𝗦𝗲𝗿𝘃𝗲𝗿   __𝗧𝗥𝗔𝗜𝗟𝗘𝗥__    𝗗𝗖 𝘀𝗲𝗿𝘃𝗲𝗿 𝗳𝗼𝗿 𝘁𝗼𝘂𝗿𝗻𝗮𝗺𝗲𝗻𝘁𝘀, 𝗳𝘂𝗻, 𝗮𝗻𝗱 𝗽𝗿𝗶.mp4" type="video/mp4">
-        </video>
-        <video controls playsinline preload="none">
-            <source src="videos/Week 1 & 2 Report, Royal Rumble US LOLBeans server (1).mp4" type="video/mp4">
-        </video>
+        <article class="server-video">
+            <video controls playsinline preload="metadata">
+                <source src="videos/Week 3 and 4 Report, Royal Rumble competition US LOLbeans server.mp4" type="video/mp4">
+            </video>
+            <h2 class="server-video-title">Week 3 and 4 Report, Royal Rumble competition US LOLbeans server</h2>
+            <p class="server-video-date"><time datetime="2026-12-07">December 7th 2026</time></p>
+        </article>
+        <article class="server-video">
+            <video controls playsinline preload="none">
+                <source src="videos/Week 1 & 2 Report, Royal Rumble US LOLBeans server (1).mp4" type="video/mp4">
+            </video>
+            <h2 class="server-video-title">Week 1 &amp; 2 Report, Royal Rumble US LOLBeans server</h2>
+            <p class="server-video-date"><time datetime="2026-11-16">November 16th 2026</time></p>
+        </article>
+        <article class="server-video">
+            <video controls playsinline preload="none">
+                <source src="videos/US LOLBEANS SERVER WEB TRAILER!!! (1).mp4" type="video/mp4">
+            </video>
+            <h2 class="server-video-title">US LOLBEANS SERVER WEB TRAILER!!!</h2>
+            <p class="server-video-date"><time datetime="2026-11-11">Nov 11th 2026</time></p>
+        </article>
+        <article class="server-video">
+            <video controls playsinline preload="none">
+                <source src="videos/𝗨𝗦 𝗟𝗢𝗟𝗕𝗲𝗮𝗻𝘀 𝗦𝗲𝗿𝘃𝗲𝗿   __𝗧𝗥𝗔𝗜𝗟𝗘𝗥__    𝗗𝗖 𝘀𝗲𝗿𝘃𝗲𝗿 𝗳𝗼𝗿 𝘁𝗼𝘂𝗿𝗻𝗮𝗺𝗲𝗻𝘁𝘀, 𝗳𝘂𝗻, 𝗮𝗻𝗱 𝗽𝗿𝗶.mp4" type="video/mp4">
+            </video>
+            <h2 class="server-video-title">𝗨𝗦 𝗟𝗢𝗟𝗕𝗲𝗮𝗻𝘀 𝗦𝗲𝗿𝘃𝗲𝗿 &nbsp; //𝗧𝗥𝗔𝗜𝗟𝗘𝗥// &nbsp; 𝗗𝗖 𝘀𝗲𝗿𝘃𝗲𝗿 𝗳𝗼𝗿 𝘁𝗼𝘂𝗿𝗻𝗮𝗺𝗲𝗻𝘁𝘀, 𝗳𝘂𝗻, 𝗮𝗻𝗱 𝗽𝗿𝗶𝘇𝗲𝘀</h2>
+            <p class="server-video-date"><time datetime="2026-10-05">Oct. 5th 2026</time></p>
+        </article>
     </section>
     <section id="posts-panel" role="tabpanel" aria-labelledby="posts-tab" hidden></section>
 
@@ -70,6 +104,17 @@
                 });
             });
         });
+
+        const serverVideos = document.querySelectorAll('#videos-panel video');
+        const videoVisibilityObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.intersectionRatio < 0.5 && !entry.target.paused) {
+                    entry.target.pause();
+                }
+            });
+        }, { threshold: 0.5 });
+
+        serverVideos.forEach((video) => videoVisibilityObserver.observe(video));
     </script>
     <script src="js/common.js"></script>
 </body>
