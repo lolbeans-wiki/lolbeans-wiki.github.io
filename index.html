@@ -105,6 +105,73 @@
             margin: 0 auto;
             border: 1px solid #ccc;
         }
+
+        .home-suggestions {
+            width: min(600px, 100%);
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        .home-suggestions h2 {
+            margin: 0 0 12px;
+            font-size: 1.25rem;
+        }
+
+        .home-suggestion-form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .home-suggestion-input {
+            box-sizing: border-box;
+            flex: 1;
+            min-width: 0;
+            margin: 0;
+            padding: 12px 14px;
+            border: 1px solid #444444;
+            border-radius: 8px;
+            background: #141414;
+            color: #ffffff;
+            font: inherit;
+        }
+
+        .home-suggestion-input::placeholder {
+            color: #999999;
+        }
+
+        .home-suggestion-input:disabled {
+            opacity: 0.65;
+        }
+
+        .home-suggestion-send {
+            align-self: center;
+            margin: 0;
+            padding: 12px 16px;
+            font-size: 15px;
+        }
+
+        .home-suggestion-status {
+            min-height: 1.2em;
+            margin: 8px 0 0;
+            color: #aaaaaa;
+            font-size: 0.875rem;
+        }
+
+        .home-suggestion-honeypot {
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .home-suggestion-form {
+                gap: 6px;
+            }
+
+            .home-suggestion-send {
+                padding: 10px 12px;
+            }
+        }
     </style>
 </head>
 <body data-discord-invite>
@@ -156,6 +223,18 @@
         <h1 data-i18n="beta">Also currently in beta</h1>
     </section>
 
+    <section class="home-suggestions" aria-labelledby="home-suggestions-title">
+        <h2 id="home-suggestions-title">Have a suggestion?</h2>
+        <form id="home-suggestion-form" class="home-suggestion-form" action="https://formsubmit.co/ajax/edwin.dimov33@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Website suggestion">
+            <input type="hidden" name="_template" value="table">
+            <input class="home-suggestion-honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input class="home-suggestion-input" id="home-suggestion-input" type="text" name="suggestion" placeholder="type a suggestion" aria-label="Website suggestion" required>
+            <button class="home-suggestion-send" id="home-suggestion-send" type="submit">Send</button>
+        </form>
+        <p class="home-suggestion-status" id="home-suggestion-status" role="status" aria-live="polite"></p>
+    </section>
+
     <div id="offline-screen" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:#000; color:#fff; flex-direction:column; justify-content:center; align-items:center; z-index:99999; font-family:sans-serif; text-align:center;">
         <img src="images/offline.png" alt="Offline" style="max-width:80%; max-height:50vh; margin-bottom:20px;">
         <h1 style="font-size:2rem; margin:0;" data-i18n="offlineMsg">Check your internet connection</h1>
@@ -171,6 +250,142 @@
         window.addEventListener('online', check);
         window.addEventListener('offline', check);
         check();
+    </script>
+    <script>
+        (() => {
+            const form = document.getElementById('home-suggestion-form');
+            const input = document.getElementById('home-suggestion-input');
+            const sendButton = document.getElementById('home-suggestion-send');
+            const status = document.getElementById('home-suggestion-status');
+            const cooldownKey = 'homeSuggestionCooldownUntil';
+            const cooldownDuration = 60 * 60 * 1000;
+            let cooldownTimer = null;
+            let sending = false;
+            let storageAvailable = true;
+            let submissionConfirmed = false;
+
+            function disableForStorageError(error) {
+                storageAvailable = false;
+                input.disabled = true;
+                sendButton.disabled = true;
+                status.textContent = 'Suggestions are unavailable because this browser cannot save the one-hour limit.';
+                console.error('Could not access suggestion cooldown storage.', error);
+                if (cooldownTimer !== null) {
+                    window.clearInterval(cooldownTimer);
+                    cooldownTimer = null;
+                }
+            }
+
+            try {
+                const testKey = `${cooldownKey}:test`;
+                localStorage.setItem(testKey, '1');
+                localStorage.removeItem(testKey);
+            } catch (error) {
+                disableForStorageError(error);
+            }
+
+            function updateCooldown() {
+                if (!storageAvailable || sending) return;
+
+                let expiresAt;
+                try {
+                    expiresAt = Number(localStorage.getItem(cooldownKey));
+                } catch (error) {
+                    disableForStorageError(error);
+                    return;
+                }
+
+                const remaining = expiresAt - Date.now();
+                if (!Number.isFinite(expiresAt) || remaining <= 0) {
+                    if (expiresAt > 0) {
+                        try {
+                            localStorage.removeItem(cooldownKey);
+                        } catch (error) {
+                            disableForStorageError(error);
+                            return;
+                        }
+                    }
+
+                    input.disabled = false;
+                    sendButton.disabled = false;
+                    status.textContent = '';
+                    submissionConfirmed = false;
+                    if (cooldownTimer !== null) {
+                        window.clearInterval(cooldownTimer);
+                        cooldownTimer = null;
+                    }
+                    return;
+                }
+
+                input.disabled = true;
+                sendButton.disabled = true;
+                const minutes = Math.ceil(remaining / 60000);
+                const sentMessage = submissionConfirmed ? 'Suggestion submitted. ' : '';
+                status.textContent = `${sentMessage}You can send another in ${minutes} minute${minutes === 1 ? '' : 's'}.`;
+                if (cooldownTimer === null) {
+                    cooldownTimer = window.setInterval(updateCooldown, 15000);
+                }
+            }
+
+            if (storageAvailable) updateCooldown();
+
+            form.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                if (!storageAvailable || sending) return;
+
+                updateCooldown();
+                if (input.disabled) return;
+
+                const suggestion = input.value.trim();
+                if (!suggestion) {
+                    status.textContent = 'Please enter a suggestion first.';
+                    input.focus();
+                    return;
+                }
+
+                sending = true;
+                input.disabled = true;
+                sendButton.disabled = true;
+                status.textContent = 'Sending suggestion...';
+
+                const payload = Object.fromEntries(new FormData(form).entries());
+                payload.suggestion = suggestion;
+
+                try {
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+                    const result = await response.json();
+                    if (!response.ok || (result.success !== true && result.success !== 'true')) {
+                        throw new Error(typeof result.message === 'string' ? result.message : `Request failed with status ${response.status}.`);
+                    }
+
+                    try {
+                        localStorage.setItem(cooldownKey, String(Date.now() + cooldownDuration));
+                    } catch (error) {
+                        sending = false;
+                        disableForStorageError(error);
+                        return;
+                    }
+
+                    sending = false;
+                    submissionConfirmed = true;
+                    input.value = '';
+                    updateCooldown();
+                } catch (error) {
+                    sending = false;
+                    input.disabled = false;
+                    sendButton.disabled = false;
+                    status.textContent = 'Could not send your suggestion. Please try again.';
+                    console.error('Suggestion submission failed.', error);
+                }
+            });
+        })();
     </script>
     <script data-goatcounter="https://edwindimov33-tech.goatcounter.com/count"
             async src="//gc.zgo.at/count.js"></script>
