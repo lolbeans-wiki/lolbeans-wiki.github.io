@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Server - US Lolbeans server Web</title>
+    <link rel="icon" type="image/png" href="images/download.png">
+    <link rel="stylesheet" href="css/styles.css?v=20261109-server-stats-v1">
+    <style>
+        .tab-panel {
+            max-width: 1200px;
+        }
+        .about-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .server-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            width: 100%;
+        }
+        .server-page-button {
+            box-sizing: border-box;
+            width: min(1000px, 100%);
+            margin: 0;
+            padding: 16px 28px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="about-active" data-discord-invite>
+
+    <!-- side beans -->
+    <div class="bean-side bean-side-left">
+        <img src="images/Screenshot%202026-10-29%20at%201.31.29%20AM.png" alt="">
+        <span class="bean-eye bean-eye-left"><span class="bean-pupil"></span></span>
+        <span class="bean-eye bean-eye-right"><span class="bean-pupil"></span></span>
+    </div>
+    <div class="bean-side bean-side-right">
+        <img src="images/Screenshot%202026-10-29%20at%201.31.29%20AM.png" alt="">
+        <span class="bean-eye bean-eye-left"><span class="bean-pupil"></span></span>
+        <span class="bean-eye bean-eye-right"><span class="bean-pupil"></span></span>
+    </div>
+
+    <nav class="tab-list">
+        <a class="tab-button" href="index.html" data-i18n="navHome">Home</a>
+        <a class="tab-button" href="skill-measure.html" data-i18n="navSkill">Skill Measure</a>
+        <a class="tab-button" href="extras.html" data-i18n="navExtras">Super Cool stuff</a>
+        <a class="tab-button" href="our-server.html" aria-current="page">Our Server</a>
+        <a class="tab-button" href="about.html" data-i18n="navAbout">About</a>
+    </nav>
+
+    <div class="music-box">
+        <div class="music-row">
+            <button id="music-switcher-btn" class="music-switch-btn">
+                Music switcher <span id="music-track-num" class="track-tag">1/8</span>
+            </button>
+            <button id="music-mute-btn" class="music-mute-btn">MUTE</button>
+        </div>
+        <div id="music-credits" class="music-credits">Credits: (10s) Mr Marsh</div>
+    </div>
+
+    <section class="tab-panel" id="about-panel">
+        <div class="container about-content">
+            <!-- more buttons later -->
+            <div class="server-buttons">
+                <a class="button-link server-page-button" href="server-stats.html" data-i18n="seeServerStats">See server stats</a>
+                <a class="button-link server-page-button" href="server-youtube.html">See server youtube</a>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/common.js"></script>
+</body>
+</html>

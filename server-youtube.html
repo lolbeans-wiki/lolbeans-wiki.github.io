@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server YouTube - US Lolbeans server Web</title>
+    <link rel="icon" type="image/png" href="images/download.png">
+    <link rel="stylesheet" href="css/styles.css?v=20261109-server-stats-v1">
+    <style>
+        .youtube-tabs {
+            margin-top: 48px;
+        }
+
+        .youtube-tab[aria-selected="true"] {
+            color: #ffffff;
+            border-bottom-color: #ff0000;
+        }
+
+        .youtube-videos {
+            width: min(1200px, 100%);
+            height: min(680px, calc(100vh - 220px));
+            min-height: 240px;
+            overflow-y: auto;
+        }
+
+        .youtube-videos video {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+            margin: 0 auto 16px;
+            background: #000000;
+        }
+    </style>
+</head>
+<body class="about-active">
+    <a class="server-stats-back" href="our-server.html">Back to Our Server</a>
+
+    <div class="tab-list youtube-tabs" role="tablist" aria-label="Server sections">
+        <button id="videos-tab" class="tab-button youtube-tab" type="button" role="tab" aria-selected="true" aria-controls="videos-panel">Video's</button>
+        <button id="posts-tab" class="tab-button youtube-tab" type="button" role="tab" aria-selected="false" aria-controls="posts-panel" tabindex="-1">Posts</button>
+    </div>
+    <section id="videos-panel" class="youtube-videos" role="tabpanel" aria-labelledby="videos-tab">
+        <video controls playsinline preload="metadata">
+            <source src="videos/US LOLBEANS SERVER WEB TRAILER!!! (1).mp4" type="video/mp4">
+        </video>
+        <video controls playsinline preload="none">
+            <source src="videos/Week 3 and 4 Report, Royal Rumble competition US LOLbeans server.mp4" type="video/mp4">
+        </video>
+        <video controls playsinline preload="none">
+            <source src="videos/𝗨𝗦 𝗟𝗢𝗟𝗕𝗲𝗮𝗻𝘀 𝗦𝗲𝗿𝘃𝗲𝗿   __𝗧𝗥𝗔𝗜𝗟𝗘𝗥__    𝗗𝗖 𝘀𝗲𝗿𝘃𝗲𝗿 𝗳𝗼𝗿 𝘁𝗼𝘂𝗿𝗻𝗮𝗺𝗲𝗻𝘁𝘀, 𝗳𝘂𝗻, 𝗮𝗻𝗱 𝗽𝗿𝗶.mp4" type="video/mp4">
+        </video>
+        <video controls playsinline preload="none">
+            <source src="videos/Week 1 & 2 Report, Royal Rumble US LOLBeans server (1).mp4" type="video/mp4">
+        </video>
+    </section>
+    <section id="posts-panel" role="tabpanel" aria-labelledby="posts-tab" hidden></section>
+
+    <script>
+        const youtubeTabs = document.querySelectorAll('.youtube-tab');
+
+        youtubeTabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                youtubeTabs.forEach((item) => {
+                    const selected = item === tab;
+                    item.setAttribute('aria-selected', String(selected));
+                    item.tabIndex = selected ? 0 : -1;
+                    document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+                });
+            });
+        });
+    </script>
+    <script src="js/common.js"></script>
+</body>
+</html>

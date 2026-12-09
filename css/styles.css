@@ -46,7 +46,8 @@ h1.title {
     font-size: 2rem;
     margin-bottom: 20px;
     text-align: center;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .container {
@@ -930,6 +931,7 @@ body.bouncy-active .bean-side {
 .about-intro {
     grid-area: intro;
     margin: 0;
+    overflow-wrap: anywhere;
     align-self: center;
     display: grid;
     gap: 14px;
