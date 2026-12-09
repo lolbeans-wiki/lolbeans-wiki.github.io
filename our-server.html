@@ -7,6 +7,16 @@
     <link rel="icon" type="image/png" href="images/download.png">
     <link rel="stylesheet" href="css/styles.css?v=20261109-server-stats-v1">
     <style>
+        body.our-server-page {
+            background-image: url("images/file.png");
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        .our-server-page .container {
+            background-color: transparent;
+        }
         .tab-panel {
             max-width: 1200px;
         }
@@ -22,6 +32,7 @@
             justify-content: center;
             gap: 16px;
             width: 100%;
+            margin-top: 24px;
         }
         .server-page-button {
             box-sizing: border-box;
@@ -32,7 +43,7 @@
         }
     </style>
 </head>
-<body class="about-active" data-discord-invite>
+<body class="about-active our-server-page" data-discord-invite>
 
     <!-- side beans -->
     <div class="bean-side bean-side-left">

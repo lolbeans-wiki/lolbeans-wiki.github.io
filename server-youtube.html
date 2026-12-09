@@ -20,7 +20,12 @@
             width: min(1200px, 100%);
         }
 
-        .server-video {
+        .youtube-posts {
+            width: min(1200px, 100%);
+        }
+
+        .server-video,
+        .server-post {
             box-sizing: border-box;
             width: 100%;
             margin-bottom: 20px;
@@ -28,6 +33,18 @@
             border: 1px solid #333333;
             border-radius: 6px;
             background: #111111;
+        }
+
+        .server-post-image {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .server-post-date {
+            margin: 5px 0 0;
+            color: #aaaaaa;
+            font-size: 0.75rem;
         }
 
         .youtube-videos video {
@@ -89,7 +106,12 @@
             <p class="server-video-date"><time datetime="2026-10-05">Oct. 5th 2026</time></p>
         </article>
     </section>
-    <section id="posts-panel" role="tabpanel" aria-labelledby="posts-tab" hidden></section>
+    <section id="posts-panel" class="youtube-posts" role="tabpanel" aria-labelledby="posts-tab" hidden>
+        <article class="server-post">
+            <img class="server-post-image" src="images/Screenshot%202026-12-09%20at%204.31.37%20PM.png" alt="US Lolbeans Server post announcing the map maniac competition, with an image of a Lolbeans map">
+            <p class="server-post-date"><time datetime="2026-12-06">December 6th</time></p>
+        </article>
+    </section>
 
     <script>
         const youtubeTabs = document.querySelectorAll('.youtube-tab');
