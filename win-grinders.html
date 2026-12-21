@@ -7,6 +7,74 @@
     <link rel="icon" type="image/png" href="images/download.png">
     <link rel="stylesheet" href="css/styles.css?v=20261107-button-hover-v6">
     <script src="js/win-grinders.js" defer></script>
+    <style>
+        .home-suggestions {
+            width: min(600px, 100%);
+            margin: 24px auto 0;
+            text-align: center;
+        }
+
+        .home-suggestions h2 {
+            margin: 0 0 12px;
+            font-size: 1.25rem;
+        }
+
+        .home-suggestion-form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .home-suggestion-input {
+            box-sizing: border-box;
+            flex: 1;
+            min-width: 0;
+            margin: 0;
+            padding: 12px 14px;
+            border: 1px solid #444444;
+            border-radius: 8px;
+            background: #141414;
+            color: #ffffff;
+            font: inherit;
+        }
+
+        .home-suggestion-input::placeholder {
+            color: #999999;
+        }
+
+        .home-suggestion-input:disabled {
+            opacity: 0.65;
+        }
+
+        .home-suggestion-send {
+            align-self: center;
+            margin: 0;
+            padding: 12px 16px;
+            font-size: 15px;
+        }
+
+        .home-suggestion-status {
+            min-height: 1.2em;
+            margin: 8px 0 0;
+            color: #aaaaaa;
+            font-size: 0.875rem;
+        }
+
+        .home-suggestion-honeypot {
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .home-suggestion-form {
+                gap: 6px;
+            }
+
+            .home-suggestion-send {
+                padding: 10px 12px;
+            }
+        }
+    </style>
 </head>
 <body>
     <main class="sub-screen-panel win-grinders-screen">
@@ -49,8 +117,154 @@
                 <li><span class="win-grinder-name"><span class="win-grinder-player">Evolve</span><span class="win-grinder-score">5</span></span></li>
                 <li><span class="win-grinder-name"><span class="win-grinder-player">Hello</span><span class="win-grinder-score">1</span></span></li>
             </ol>
+            <section class="home-suggestions" aria-labelledby="win-grinder-submission-title">
+                <h2 id="win-grinder-submission-title">Submit your wins</h2>
+                <p>If you have below 5k wins you dont need to prove anything as I will trust you, so if thats you please type in your total wins in the box as well as your name, dont lie, if your someone I know but isnt on discord with above 5k wins I will think if I should add you or not still.</p>
+                <form id="win-grinder-submission-form" class="home-suggestion-form" action="https://formsubmit.co/edwin.dimov33@gmail.com" method="POST">
+                    <input type="hidden" name="_subject" value="Win grinder leaderboard submission">
+                    <input type="hidden" name="_template" value="table">
+                    <input id="win-grinder-submission-next" type="hidden" name="_next" value="">
+                    <input class="home-suggestion-honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <input class="home-suggestion-input" id="win-grinder-submission-input" type="text" name="name and total wins" placeholder="Your name and total wins" aria-label="Your name and total wins" required>
+                    <button class="home-suggestion-send" id="win-grinder-submission-send" type="submit">Send</button>
+                </form>
+                <p class="home-suggestion-status" id="win-grinder-submission-status" role="status" aria-live="polite"></p>
+            </section>
         </section>
     </main>
     <script src="js/common.js"></script>
+    <script>
+        (() => {
+            const form = document.getElementById('win-grinder-submission-form');
+            const input = document.getElementById('win-grinder-submission-input');
+            const sendButton = document.getElementById('win-grinder-submission-send');
+            const status = document.getElementById('win-grinder-submission-status');
+            const nextInput = document.getElementById('win-grinder-submission-next');
+            const cooldownKey = 'winGrinderSubmissionCooldownUntil';
+            const cooldownDuration = 60 * 60 * 1000;
+            let cooldownTimer = null;
+            let sending = false;
+            let storageAvailable = true;
+            let submissionConfirmed = new URLSearchParams(window.location.search).get('submission') === 'sent';
+
+            if (submissionConfirmed) {
+                const returnUrl = new URL(window.location.href);
+                returnUrl.searchParams.delete('submission');
+                window.history.replaceState(null, '', returnUrl.toString());
+            }
+
+            function disableForStorageError(error) {
+                storageAvailable = false;
+                input.disabled = true;
+                sendButton.disabled = true;
+                status.textContent = 'Submissions are unavailable because this browser cannot save the one-hour limit.';
+                console.error('Could not access win grinder submission cooldown storage.', error);
+                if (cooldownTimer !== null) {
+                    window.clearInterval(cooldownTimer);
+                    cooldownTimer = null;
+                }
+            }
+
+            try {
+                const testKey = `${cooldownKey}:test`;
+                localStorage.setItem(testKey, '1');
+                localStorage.removeItem(testKey);
+            } catch (error) {
+                disableForStorageError(error);
+            }
+
+            function updateCooldown() {
+                if (!storageAvailable || sending) return;
+
+                let expiresAt;
+                try {
+                    expiresAt = Number(localStorage.getItem(cooldownKey));
+                } catch (error) {
+                    disableForStorageError(error);
+                    return;
+                }
+
+                const remaining = expiresAt - Date.now();
+                if (!Number.isFinite(expiresAt) || remaining <= 0) {
+                    if (expiresAt > 0) {
+                        try {
+                            localStorage.removeItem(cooldownKey);
+                        } catch (error) {
+                            disableForStorageError(error);
+                            return;
+                        }
+                    }
+
+                    input.disabled = false;
+                    input.readOnly = false;
+                    sendButton.disabled = false;
+                    status.textContent = '';
+                    submissionConfirmed = false;
+                    if (cooldownTimer !== null) {
+                        window.clearInterval(cooldownTimer);
+                        cooldownTimer = null;
+                    }
+                    return;
+                }
+
+                input.disabled = true;
+                sendButton.disabled = true;
+                const minutes = Math.ceil(remaining / 60000);
+                const sentMessage = submissionConfirmed ? 'Submission sent. ' : '';
+                status.textContent = `${sentMessage}You can send another in ${minutes} minute${minutes === 1 ? '' : 's'}.`;
+                if (cooldownTimer === null) {
+                    cooldownTimer = window.setInterval(updateCooldown, 15000);
+                }
+            }
+
+            if (storageAvailable) updateCooldown();
+
+            form.addEventListener('submit', (event) => {
+                if (!storageAvailable || sending) {
+                    event.preventDefault();
+                    return;
+                }
+
+                updateCooldown();
+                if (input.disabled) {
+                    event.preventDefault();
+                    return;
+                }
+
+                const submission = input.value.trim();
+                if (!submission) {
+                    event.preventDefault();
+                    status.textContent = 'Please enter your name and total wins first.';
+                    input.focus();
+                    return;
+                }
+
+                sending = true;
+                sendButton.disabled = true;
+                status.textContent = 'Sending submission...';
+                try {
+                    localStorage.setItem(cooldownKey, String(Date.now() + cooldownDuration));
+                } catch (error) {
+                    sending = false;
+                    event.preventDefault();
+                    disableForStorageError(error);
+                    return;
+                }
+
+                const returnUrl = new URL(window.location.href);
+                if (returnUrl.protocol === 'https:' || returnUrl.protocol === 'http:') {
+                    returnUrl.searchParams.set('submission', 'sent');
+                    nextInput.value = returnUrl.toString();
+                }
+                input.value = submission;
+                input.readOnly = true;
+            });
+
+            window.addEventListener('pageshow', () => {
+                sending = false;
+                updateCooldown();
+            });
+        })();
+    </script>
 </body>
 </html>
