@@ -820,7 +820,9 @@ function updateDisplay() {
     const perClick = baseClick() * speed;
     perClickText.textContent = `${format(perClick, false)} ${perClick === 1 ? 'coin' : 'coins'} per click`;
     workersCoinCount.textContent = format(g.coins);
-    workersTotalCount.textContent = String(g.bounceWorkers.length);
+    workersTotalCount.textContent = String(
+        g.bounceWorkers.reduce((total, worker) => total + (2 ** worker.level), 0)
+    );
     workersEarnedCount.textContent = format(g.bounceCoinsEarned, false);
     const earnedShare = g.lifetime > 0 ? (g.bounceCoinsEarned / g.lifetime) * 100 : 0;
     workersEarnedPercent.textContent = earnedShare > 0 && earnedShare < 0.005
