@@ -6,6 +6,7 @@ const $ = (selector) => document.querySelector(selector);
 
 const coinButton = $('#bean-coin');
 const coinCount = $('#bean-coin-count');
+const allTimeCount = $('#bean-all-time-count');
 const panel = coinButton.closest('.sub-screen-panel');
 const rain = $('#bean-rain');
 const travelersBox = $('#bean-travelers');
@@ -814,6 +815,7 @@ function updateDisplay() {
     rain.classList.toggle('has-majik-hand-upgrade', g.hasMajikHand);
 
     coinCount.textContent = format(g.coins);
+    allTimeCount.textContent = format(g.lifetime, false);
     perSecondText.textContent = `${format(baseIncome() * speed, false)} coins per second`;
     const perClick = baseClick() * speed;
     perClickText.textContent = `${format(perClick, false)} ${perClick === 1 ? 'coin' : 'coins'} per click`;

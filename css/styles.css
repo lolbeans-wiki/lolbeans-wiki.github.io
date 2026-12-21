@@ -2505,6 +2505,7 @@ body[data-rain-image] .bean-character-rain-drop {
 }
 
 .bean-view-tab {
+    position: relative;
     flex: 1;
     min-height: 52px;
     border: 0;
@@ -2515,6 +2516,29 @@ body[data-rain-image] .bean-character-rain-drop {
     font: inherit;
     font-weight: bold;
     cursor: pointer;
+}
+
+.bean-all-time-label {
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 50%;
+    z-index: 151;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100vw / 4 - 8px);
+    padding: 2px 4px;
+    border: 1px solid #444444;
+    border-radius: 3px;
+    background: #101010;
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.bean-all-time-label span {
+    color: #ffe600;
 }
 
 .bean-view-tab:hover {
