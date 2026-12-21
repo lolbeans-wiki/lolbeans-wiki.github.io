@@ -289,13 +289,14 @@ function restore(data) {
 }
 
 const incomeEfficiency = () => (1.05 ** (g.workers + g.bikers)) * g.globalEfficiency;
-const clickEfficiency = () => (1.05 ** (g.clickUpgrades + g.bikers)) * g.globalEfficiency;
+const clickEfficiency = () => (1.05 ** g.bikers) * g.globalEfficiency;
 const baseIncome = () => (
     g.workers * 0.5 * (g.hasMahjic ? 5 : 1) + g.bikers * 1000
 ) * incomeEfficiency();
 const baseClick = () => {
     const editorEfficiency = g.hasMajikHand ? 5 : 1;
-    return ((g.clickUpgrades + 1) * editorEfficiency + g.bikers * 1000) * clickEfficiency();
+    const editorClickValue = 1.15 ** g.clickUpgrades;
+    return (editorClickValue * editorEfficiency + g.bikers * 1000) * clickEfficiency();
 };
 
 function bonus() {
@@ -1064,6 +1065,7 @@ document.addEventListener('visibilitychange', () => {
         accrueIncome(Date.now(), workersView.hidden);
         documentWasHidden = true;
         stopBounceAnimation();
+        save(true);
     } else {
         accrueIncome(Date.now(), true);
         documentWasHidden = false;
@@ -1110,9 +1112,6 @@ window.addEventListener('pagehide', () => {
     accrueIncome(Date.now(), workersView.hidden || documentWasHidden || document.visibilityState === 'hidden');
     save(true);
     stopBounceAnimation();
-});
-document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') save(true);
 });
 
 async function resetProgress(bikerCooldownUntil = 0, statusMessage = 'Progress reset.') {
@@ -1163,6 +1162,7 @@ musicToggle.addEventListener('click', () => {
     bgm.muted = !bgm.muted;
     musicToggle.setAttribute('aria-pressed', String(bgm.muted));
     musicToggle.title = bgm.muted ? 'Unmute music' : 'Mute music';
+    musicToggle.setAttribute('aria-label', bgm.muted ? 'Unmute music' : 'Mute music');
 });
 
 document.addEventListener('click', () => {
