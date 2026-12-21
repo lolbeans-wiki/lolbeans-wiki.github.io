@@ -2464,6 +2464,46 @@ body[data-rain-image] .bean-character-rain-drop {
     padding-bottom: env(safe-area-inset-bottom, 0);
 }
 
+.bean-music-toggle {
+    position: fixed;
+    top: 68px;
+    right: 20px;
+    z-index: 151;
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    padding: 6px;
+    border: 1px solid #444444;
+    border-radius: 50%;
+    background: #101010;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.bean-clicker-back-button {
+    z-index: 152;
+}
+
+.bean-music-toggle:hover,
+.bean-music-toggle:focus-visible {
+    border-color: #ffe600;
+    color: #ffe600;
+}
+
+.bean-music-toggle svg {
+    width: 20px;
+    height: 20px;
+}
+
+.bean-music-mute-mark {
+    opacity: 0;
+}
+
+.bean-music-toggle[aria-pressed="true"] .bean-music-mute-mark {
+    opacity: 1;
+}
+
 .bean-view-tab {
     flex: 1;
     min-height: 52px;

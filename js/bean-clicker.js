@@ -9,7 +9,6 @@ const coinCount = $('#bean-coin-count');
 const panel = coinButton.closest('.sub-screen-panel');
 const rain = $('#bean-rain');
 const travelersBox = $('#bean-travelers');
-const backButton = $('.back-button-top');
 const fastRewardButton = $('#bean-fast-click-reward');
 const perSecondText = $('#bean-coins-per-second');
 const perClickText = $('#bean-coins-per-click');
@@ -785,7 +784,6 @@ function setActiveTab(activeTab) {
     workersView.hidden = !showWorkers;
     bikerView.hidden = activeTab !== 'bean-biker-tab';
     editorsView.hidden = !showEditors;
-    backButton.hidden = showEditors;
 
     workerTabs.forEach((tab) => {
         const active = tab.id === activeTab;
@@ -1157,6 +1155,13 @@ resetButton.addEventListener('click', () => resetProgress());
 
 const bgm = new Audio('audio/477069_Background-Music-loop.mp3');
 bgm.loop = true;
+
+const musicToggle = $('#bean-music-toggle');
+musicToggle.addEventListener('click', () => {
+    bgm.muted = !bgm.muted;
+    musicToggle.setAttribute('aria-pressed', String(bgm.muted));
+    musicToggle.title = bgm.muted ? 'Unmute music' : 'Mute music';
+});
 
 document.addEventListener('click', () => {
     if (bgm.paused) bgm.play().catch(() => {});

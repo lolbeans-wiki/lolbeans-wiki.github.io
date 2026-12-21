@@ -5,13 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-i18n="beanClickerPageTitle">Bean Editor - US Lolbeans server Web</title>
     <link rel="icon" type="image/png" href="images/download.png">
-    <link rel="stylesheet" href="css/styles.css?v=20261221-bean-editors-tab-v2">
+    <link rel="stylesheet" href="css/styles.css?v=20261221-bean-tab-controls">
 </head>
 <body class="fun-thingies-active">
     <div class="sub-screen-panel">
         <div class="bean-rain" id="bean-rain" aria-hidden="true"></div>
         <div class="bean-travelers" id="bean-travelers" aria-hidden="true"></div>
-        <a class="back-button-top" href="extras.html" data-i18n="backToExtras">Back to Extras</a>
+        <a class="back-button-top bean-clicker-back-button" href="extras.html" data-i18n="backToExtras">Back to Extras</a>
+        <button class="bean-music-toggle" id="bean-music-toggle" type="button" aria-label="Mute music" aria-pressed="false" title="Mute music">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor"></path>
+                <path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2"></path>
+                <path class="bean-music-mute-mark" d="m18 9 4 6m0-6-4 6" fill="none" stroke="currentColor" stroke-width="2"></path>
+            </svg>
+        </button>
         <div class="bean-clicker-view" id="bean-clicker-view" role="tabpanel" aria-labelledby="bean-clicker-tab">
             <button class="bean-worker-offer" id="buy-bean-worker" type="button" aria-label="Buy Bean Worker for 100 coins">
                 <img src="images/bean-worker.png" alt="">
@@ -160,6 +167,6 @@
         </nav>
     </div>
     <script src="js/common.js"></script>
-    <script src="js/bean-clicker.js?v=20261221-worker-editor-rewards-v5"></script>
+    <script src="js/bean-clicker.js?v=20261221-bean-tab-controls"></script>
 </body>
 </html>
