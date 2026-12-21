@@ -2143,6 +2143,354 @@ body[data-rain-image] .bean-character-rain-drop {
     width: min(42vmin, 340px);
 }
 
+.bean-clicker-view {
+    display: contents;
+}
+
+.bean-clicker-view[hidden],
+.bean-workers-view[hidden],
+.bean-biker-view[hidden],
+.bean-editors-view[hidden] {
+    display: none;
+}
+
+.bean-workers-view,
+.bean-biker-view,
+.bean-editors-view {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(760px, 100%);
+    margin: 70px auto 80px;
+    gap: 14px;
+}
+
+.bean-editors-view {
+    position: fixed;
+    inset: 0 0 calc(52px + env(safe-area-inset-bottom, 0px)) 0;
+    z-index: 140;
+    display: block;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+}
+
+.bean-editors-stats {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 3;
+    max-width: calc(100% - 24px);
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1.4;
+    text-shadow: 0 1px 3px #000000;
+    pointer-events: none;
+}
+
+.bean-editors-stats p {
+    margin: 0 0 4px;
+}
+
+.bean-editors-stats span {
+    color: #ffe600;
+    font-weight: bold;
+}
+
+.bean-editor-reward-float {
+    position: absolute;
+    z-index: 4;
+    color: #ffe600;
+    font-size: 15px;
+    font-weight: bold;
+    white-space: nowrap;
+    text-shadow: 0 1px 3px #000000;
+    pointer-events: none;
+    transform: translate(-50%, -100%);
+    animation: bean-editor-reward-rise 1s ease-out forwards;
+}
+
+@keyframes bean-editor-reward-rise {
+    to {
+        opacity: 0;
+        transform: translate(-50%, calc(-100% - 24px));
+    }
+}
+
+.back-button-top[hidden] {
+    display: none;
+}
+
+.bean-editor-spawn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 180px;
+    min-height: 48px;
+    padding: 10px 24px;
+    border: 2px solid #ffe600;
+    border-radius: 8px;
+    background: #191919;
+    color: #ffe600;
+    font: inherit;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    pointer-events: auto;
+    transform: translate(-50%, -50%);
+}
+
+.bean-editor-spawn span + span {
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.bean-editor-spawn:hover:not(:disabled) {
+    background: #282500;
+}
+
+.bean-editor-spawn:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.bean-editor-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    pointer-events: none;
+}
+
+.bean-editor-target {
+    position: absolute;
+    width: 72px;
+    height: 72px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: transform 80ms ease-out;
+}
+
+.bean-editor-target:hover {
+    transform: scale(1.12);
+}
+
+.bean-editor-target img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: screen;
+}
+
+.bean-biker-warning {
+    margin: 0;
+    color: #ff2222;
+    font-size: clamp(18px, 3vw, 26px);
+    font-weight: bold;
+    text-align: center;
+}
+
+.bean-biker-cooldown,
+.bean-biker-result {
+    margin: 0;
+    color: #ffffff;
+    font-size: 16px;
+    text-align: center;
+}
+
+.bean-biker-result {
+    min-height: 1.4em;
+    color: #ffe600;
+}
+
+.bean-workers-title {
+    margin: 0;
+    color: #ffe600;
+    font-size: clamp(24px, 4vw, 36px);
+    text-align: center;
+}
+
+.bean-workers-balance {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(18px, 3vw, 26px);
+    text-align: center;
+}
+
+.bean-bounce-shop {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+}
+
+.bean-bounce-offer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 132px;
+    padding: 12px 8px;
+    border: 1px solid #444444;
+    border-radius: 8px;
+    background: #101010;
+    color: #ffffff;
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+}
+
+.bean-bounce-offer:hover:not(:disabled) {
+    border-color: #ffe600;
+    background: #191919;
+}
+
+.bean-bounce-offer:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.bean-bounce-offer img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    mix-blend-mode: screen;
+}
+
+.bean-bounce-offer--better img {
+    filter: hue-rotate(95deg) saturate(1.5);
+}
+
+.bean-bounce-offer--sus img {
+    filter: hue-rotate(245deg) saturate(1.6);
+}
+
+.bean-bounce-offer-name {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.bean-bounce-offer-rate {
+    color: #aaaaaa;
+    font-size: 11px;
+}
+
+.bean-bounce-offer-cost {
+    color: #ffe600;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.bean-bounce-offer-owned {
+    color: #aaaaaa;
+    font-size: 10px;
+}
+
+.bean-worker-merge {
+    min-height: 38px;
+    padding: 8px 18px;
+    border: 1px solid #ffe600;
+    border-radius: 6px;
+    background: #191919;
+    color: #ffe600;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.bean-worker-merge:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.bean-bounce-arena {
+    position: relative;
+    width: min(100%, 700px);
+    height: min(44vh, 360px);
+    min-height: 220px;
+    overflow: hidden;
+    border: 2px solid #ffe600;
+    border-radius: 8px;
+    background: rgba(8, 8, 8, 0.82);
+    box-shadow: 0 0 14px rgba(255, 230, 0, 0.15);
+}
+
+.bean-bounce-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.bean-workers-earned {
+    margin: 0 0 16px;
+    color: #ffffff;
+    font-size: 14px;
+    text-align: center;
+}
+
+.bean-workers-earned span {
+    color: #ffe600;
+    font-weight: bold;
+}
+
+.bean-view-tabs {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 150;
+    display: flex;
+    border-top: 1px solid #444444;
+    background: #101010;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.bean-view-tab {
+    flex: 1;
+    min-height: 52px;
+    border: 0;
+    border-top: 3px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: #aaaaaa;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.bean-view-tab:hover {
+    background: #191919;
+    color: #ffffff;
+}
+
+.bean-view-tab.is-active {
+    border-top-color: #ffe600;
+    color: #ffe600;
+}
+
+.bean-clicker-view .bean-reset-progress {
+    bottom: 64px;
+}
+
 .bean-coin {
     width: 100%;
     aspect-ratio: 1;
@@ -2266,6 +2614,39 @@ body[data-rain-image] .bean-character-rain-drop {
     .bean-traveler {
         animation: none;
         transform: translateX(calc(50vw - 50%));
+    }
+
+}
+
+@media (max-width: 520px) {
+    .bean-workers-view,
+    .bean-biker-view,
+    .bean-editors-view {
+        margin-top: 58px;
+        gap: 10px;
+    }
+
+    .bean-bounce-shop {
+        gap: 5px;
+    }
+
+    .bean-bounce-offer {
+        min-height: 116px;
+        padding: 7px 3px;
+    }
+
+    .bean-bounce-offer-name {
+        font-size: 10px;
+    }
+
+    .bean-bounce-arena {
+        height: 40vh;
+        min-height: 180px;
+    }
+
+    .bean-editor-target {
+        width: 60px;
+        height: 60px;
     }
 }
 
