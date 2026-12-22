@@ -105,8 +105,10 @@ let reportedError = false;
 const bounceWorkerInstances = [];
 const bouncePayoutLabels = [];
 const editorTargets = [];
-const editorSpawnGapMs = 100;
+const editorSpawnQueue = [];
+const editorSpawnGapMs = 1;
 let lastEditorSpawnAt = 0;
+let editorSpawnTimer;
 const bounceWorkerImage = new Image();
 bounceWorkerImage.src = 'images/bean-worker.png';
 bounceWorkerImage.onload = () => drawBounceWorkers();
@@ -411,6 +413,7 @@ function createEditorTarget() {
     const target = {
         button,
         visible: false,
+        queuedForSpawn: true,
         nextChangeAt: Date.now()
     };
     button.className = 'bean-editor-target';
@@ -424,20 +427,44 @@ function createEditorTarget() {
     positionEditorTarget(target);
     editorStage.appendChild(button);
     editorTargets.push(target);
+    editorSpawnQueue.push(target);
+    scheduleEditorTargetSpawn();
 }
 
 function syncEditorTargets() {
     while (editorTargets.length < g.editorSpawnerCount) createEditorTarget();
     while (editorTargets.length > g.editorSpawnerCount) {
-        editorTargets.pop().button.remove();
+        const target = editorTargets.pop();
+        target.button.remove();
+        const queuedIndex = editorSpawnQueue.indexOf(target);
+        if (queuedIndex !== -1) editorSpawnQueue.splice(queuedIndex, 1);
     }
+}
+
+function scheduleEditorTargetSpawn() {
+    if (editorSpawnTimer !== undefined || editorsView.hidden || editorSpawnQueue.length === 0) return;
+    editorSpawnTimer = window.setTimeout(() => {
+        editorSpawnTimer = undefined;
+        if (editorsView.hidden) return;
+        const target = editorSpawnQueue.shift();
+        if (editorTargets.includes(target) && target.queuedForSpawn) {
+            const now = Date.now();
+            target.queuedForSpawn = false;
+            target.visible = true;
+            target.nextChangeAt = now + 1000;
+            target.button.hidden = false;
+            positionEditorTarget(target);
+            lastEditorSpawnAt = now;
+        }
+        scheduleEditorTargetSpawn();
+    }, editorSpawnGapMs);
 }
 
 function updateEditorTargets() {
     if (editorsView.hidden) return;
     const now = Date.now();
     editorTargets.forEach((target) => {
-        if (!target.visible || now < target.nextChangeAt) return;
+        if (target.queuedForSpawn || !target.visible || now < target.nextChangeAt) return;
         target.visible = false;
         target.button.hidden = true;
         target.nextChangeAt = now + 1000;
@@ -803,6 +830,7 @@ function setActiveTab(activeTab) {
     if (activeTab === 'bean-biker-tab') updateBikerCooldown();
     if (showEditors) {
         syncEditorTargets();
+        scheduleEditorTargetSpawn();
         updateEditorTargets();
     }
 }
