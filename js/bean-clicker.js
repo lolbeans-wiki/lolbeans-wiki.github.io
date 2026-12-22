@@ -34,6 +34,7 @@ const bounceContext = bounceCanvas.getContext('2d');
 const bounceWorkerButtons = [...document.querySelectorAll('[data-worker-type]')];
 const bounceBulkPurchaseButtons = [...document.querySelectorAll('.bean-bounce-buy-quantity button')];
 const mergeButton = $('#bean-worker-merge');
+const mergeAllButton = $('#bean-worker-merge-all');
 const bikerRiskButton = $('#bean-biker-click');
 const bikerCooldownText = $('#bean-biker-cooldown');
 const bikerResultText = $('#bean-biker-result');
@@ -571,6 +572,7 @@ function updateBounceShop(updateWorkerCounts = false) {
     }
 
     mergeButton.disabled = !ready || !canMergeWorkers;
+    mergeAllButton.disabled = !ready || !canMergeWorkers;
 }
 
 function getWorkerPayout(worker) {
@@ -814,6 +816,40 @@ function mergeOnePair() {
 
     first.level++;
     g.bounceWorkers = g.bounceWorkers.filter((worker) => worker.id !== second.id);
+    updateDisplay();
+    updateBounceWorkers();
+    save();
+}
+
+function mergeAllPairs() {
+    if (!ready) return;
+
+    const workersByType = [[], [], []];
+    g.bounceWorkers.forEach((worker) => {
+        if (!workersByType[worker.type][worker.level]) workersByType[worker.type][worker.level] = [];
+        workersByType[worker.type][worker.level].push(worker);
+    });
+
+    const removedIds = new Set();
+    let mergedCount = 0;
+    workersByType.forEach((levels) => {
+        for (let level = 0; level < levels.length; level++) {
+            const group = levels[level];
+            if (!group) continue;
+            while (group.length >= 2) {
+                const survivor = group.pop();
+                const removed = group.pop();
+                removedIds.add(removed.id);
+                survivor.level++;
+                if (!levels[level + 1]) levels[level + 1] = [];
+                levels[level + 1].push(survivor);
+                mergedCount++;
+            }
+        }
+    });
+
+    if (!mergedCount) return;
+    g.bounceWorkers = g.bounceWorkers.filter((worker) => !removedIds.has(worker.id));
     updateDisplay();
     updateBounceWorkers();
     save();
@@ -1096,6 +1132,7 @@ bounceBulkPurchaseButtons.forEach((button) => {
 });
 
 mergeButton.addEventListener('click', mergeOnePair);
+mergeAllButton.addEventListener('click', mergeAllPairs);
 bikerRiskButton.addEventListener('click', triggerBiker);
 editorSpawnerButton.addEventListener('click', buyEditorSpawner);
 window.setInterval(updateEditorTargets, 100);
