@@ -43,6 +43,7 @@ const editorStage = $('#bean-editor-stage');
 const workerButton = $('#buy-bean-worker');
 const workerCostText = $('#bean-worker-cost');
 const workerOwnedText = $('#bean-worker-owned-count');
+const bulkPurchaseButtons = [...document.querySelectorAll('.bean-buy-quantity button')];
 
 const editorButton = $('#buy-bean-click-upgrade');
 const editorCostText = $('#bean-click-upgrade-cost');
@@ -892,6 +893,7 @@ function updateDisplay() {
     bikerOwnedText.setAttribute('aria-label', `${g.bikers} NOT sus bikers owned`);
     bikerButton.setAttribute('aria-label', `Buy NOT sus biker for ${format(Math.round(g.bikerCost))} coins`);
     bikerButton.disabled = !ready || g.coins < g.bikerCost;
+    updateBulkPurchaseButtons();
 
     coinButton.disabled = !ready;
     fastRewardButton.disabled = !ready;
@@ -1101,11 +1103,35 @@ document.addEventListener('visibilitychange', () => {
     }
 });
 
-function buyCounted(countKey, costKey) {
-    if (!ready || g.coins < g[costKey]) return;
-    g.coins -= g[costKey];
-    g[countKey] += 1;
-    g[costKey] = Math.ceil(g[costKey] * 1.15);
+function purchaseQuote(cost, quantity) {
+    let totalCost = 0;
+    let nextCost = cost;
+    for (let i = 0; i < quantity; i++) {
+        totalCost += nextCost;
+        nextCost = Math.ceil(nextCost * 1.15);
+    }
+    return { totalCost, nextCost };
+}
+
+function updateBulkPurchaseButtons() {
+    bulkPurchaseButtons.forEach((button) => {
+        const quantity = Number(button.dataset.quantity);
+        const quote = purchaseQuote(g[button.dataset.costKey], quantity);
+        const itemName = button.dataset.itemName;
+        const label = `Buy ${quantity} ${itemName} for ${format(quote.totalCost)} coins`;
+        button.disabled = !ready || g.coins < quote.totalCost;
+        button.setAttribute('aria-label', label);
+        button.title = label;
+    });
+}
+
+function buyCounted(countKey, costKey, quantity = 1) {
+    if (!ready) return;
+    const quote = purchaseQuote(g[costKey], quantity);
+    if (g.coins < quote.totalCost) return;
+    g.coins -= quote.totalCost;
+    g[countKey] += quantity;
+    g[costKey] = quote.nextCost;
     updateDisplay();
     updateTravelers();
     save();
@@ -1114,6 +1140,11 @@ function buyCounted(countKey, costKey) {
 workerButton.addEventListener('click', () => buyCounted('workers', 'workerCost'));
 editorButton.addEventListener('click', () => buyCounted('clickUpgrades', 'clickCost'));
 bikerButton.addEventListener('click', () => buyCounted('bikers', 'bikerCost'));
+bulkPurchaseButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+        buyCounted(button.dataset.countKey, button.dataset.costKey, Number(button.dataset.quantity));
+    });
+});
 
 mahjicButton.addEventListener('click', () => {
     if (!ready || g.hasMahjic || g.coins < 500) return;

@@ -20,29 +20,47 @@
             </svg>
         </button>
         <div class="bean-clicker-view" id="bean-clicker-view" role="tabpanel" aria-labelledby="bean-clicker-tab">
-            <button class="bean-worker-offer" id="buy-bean-worker" type="button" aria-label="Buy Bean Worker for 100 coins">
-                <img src="images/bean-worker.png" alt="">
-                <div class="bean-worker-details">
-                    <h2 data-i18n="beanWorkerHeading">Bean Worker <span class="bean-owned-count" id="bean-worker-owned-count">0</span></h2>
-                    <p data-i18n="beanWorkerDesc">More Bean Coins per second</p>
-                    <span class="bean-worker-cost"><span id="bean-worker-cost">100</span></span>
+            <div class="bean-worker-offer-slot">
+                <button class="bean-worker-offer" id="buy-bean-worker" type="button" aria-label="Buy Bean Worker for 100 coins">
+                    <img src="images/bean-worker.png" alt="">
+                    <div class="bean-worker-details">
+                        <h2 data-i18n="beanWorkerHeading">Bean Worker <span class="bean-owned-count" id="bean-worker-owned-count">0</span></h2>
+                        <p data-i18n="beanWorkerDesc">More Bean Coins per second</p>
+                        <span class="bean-worker-cost"><span id="bean-worker-cost">100</span></span>
+                    </div>
+                </button>
+                <div class="bean-buy-quantity" role="group" aria-label="Buy Bean Workers">
+                    <button type="button" data-count-key="workers" data-cost-key="workerCost" data-quantity="10" data-item-name="Bean Workers">10</button>
+                    <button type="button" data-count-key="workers" data-cost-key="workerCost" data-quantity="100" data-item-name="Bean Workers">100</button>
                 </div>
-            </button>
-            <button class="bean-worker-offer bean-click-upgrade" id="buy-bean-click-upgrade" type="button" aria-label="Buy Bean Editor for 1,000 coins">
-                <img src="images/bean-click-upgrade.png" alt="">
-                <div class="bean-worker-details">
-                    <h2 data-i18n="beanEditorHeading">Bean Editor <span class="bean-owned-count" id="bean-click-upgrade-owned-count">0</span></h2>
-                    <p data-i18n="beanEditorDesc">+15% Bean Coins per click</p>
-                    <span class="bean-worker-cost"><span id="bean-click-upgrade-cost">1000</span></span>
+            </div>
+            <div class="bean-worker-offer-slot bean-click-upgrade-slot">
+                <button class="bean-worker-offer bean-click-upgrade" id="buy-bean-click-upgrade" type="button" aria-label="Buy Bean Editor for 1,000 coins">
+                    <img src="images/bean-click-upgrade.png" alt="">
+                    <div class="bean-worker-details">
+                        <h2 data-i18n="beanEditorHeading">Bean Editor <span class="bean-owned-count" id="bean-click-upgrade-owned-count">0</span></h2>
+                        <p data-i18n="beanEditorDesc">+15% Bean Coins per click</p>
+                        <span class="bean-worker-cost"><span id="bean-click-upgrade-cost">1000</span></span>
+                    </div>
+                </button>
+                <div class="bean-buy-quantity" role="group" aria-label="Buy Bean Editors">
+                    <button type="button" data-count-key="clickUpgrades" data-cost-key="clickCost" data-quantity="10" data-item-name="Bean Editors">10</button>
+                    <button type="button" data-count-key="clickUpgrades" data-cost-key="clickCost" data-quantity="100" data-item-name="Bean Editors">100</button>
                 </div>
-            </button>
-            <button class="bean-worker-offer bean-not-sus-biker-offer" id="buy-not-sus-biker-upgrade" type="button" aria-label="Buy NOT sus biker for 20,000 coins">
-                <img src="images/bean-not-sus-biker.png" alt="">
-                <div class="bean-worker-details">
-                    <h2 data-i18n="notSusBikerHeading">NOT sus biker <span class="bean-owned-count" id="bean-not-sus-biker-owned-count">0</span></h2>
-                    <span class="bean-worker-cost"><span id="not-sus-biker-upgrade-cost">20000</span></span>
+            </div>
+            <div class="bean-worker-offer-slot bean-not-sus-biker-slot">
+                <button class="bean-worker-offer bean-not-sus-biker-offer" id="buy-not-sus-biker-upgrade" type="button" aria-label="Buy NOT sus biker for 20,000 coins">
+                    <img src="images/bean-not-sus-biker.png" alt="">
+                    <div class="bean-worker-details">
+                        <h2 data-i18n="notSusBikerHeading">NOT sus biker <span class="bean-owned-count" id="bean-not-sus-biker-owned-count">0</span></h2>
+                        <span class="bean-worker-cost"><span id="not-sus-biker-upgrade-cost">20000</span></span>
+                    </div>
+                </button>
+                <div class="bean-buy-quantity" role="group" aria-label="Buy NOT sus bikers">
+                    <button type="button" data-count-key="bikers" data-cost-key="bikerCost" data-quantity="10" data-item-name="NOT sus bikers">10</button>
+                    <button type="button" data-count-key="bikers" data-cost-key="bikerCost" data-quantity="100" data-item-name="NOT sus bikers">100</button>
                 </div>
-            </button>
+            </div>
             <main class="bean-clicker">
                 <h1 class="bean-clicker-count">
                     <span data-i18n="beanCoinsLabel">Bean Coins</span>
