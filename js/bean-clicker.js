@@ -32,6 +32,7 @@ const bounceArena = $('#bean-bounce-arena');
 const bounceCanvas = $('#bean-bounce-canvas');
 const bounceContext = bounceCanvas.getContext('2d');
 const bounceWorkerButtons = [...document.querySelectorAll('[data-worker-type]')];
+const bounceBulkPurchaseButtons = [...document.querySelectorAll('.bean-bounce-buy-quantity button')];
 const mergeButton = $('#bean-worker-merge');
 const bikerRiskButton = $('#bean-biker-click');
 const bikerCooldownText = $('#bean-biker-cooldown');
@@ -544,6 +545,16 @@ function updateBounceShop(updateWorkerCounts = false) {
         button.setAttribute('aria-label', `Buy ${button.querySelector('.bean-bounce-offer-name').textContent} for ${format(cost)} Bean Coins`);
     });
 
+    bounceBulkPurchaseButtons.forEach((button) => {
+        const type = Number(button.dataset.bounceWorkerType);
+        const quantity = Number(button.dataset.quantity);
+        const quote = purchaseQuote(g.bounceWorkerCosts[type], quantity);
+        const label = `Buy ${quantity} ${button.dataset.itemName} for ${format(quote.totalCost)} Bean Coins`;
+        button.disabled = !ready || g.coins < quote.totalCost;
+        button.setAttribute('aria-label', label);
+        button.title = label;
+    });
+
     if (updateWorkerCounts) {
         const typeCounts = [0, 0, 0];
         const levelCounts = new Map();
@@ -761,13 +772,16 @@ function stopBounceAnimation() {
     bounceAnimationFrame = 0;
 }
 
-function buyBounceWorker(type) {
-    const cost = g.bounceWorkerCosts[type];
-    if (!ready || !Number.isInteger(type) || type < 0 || type >= g.bounceWorkerCosts.length || g.coins < cost) return;
+function buyBounceWorker(type, quantity = 1) {
+    if (!ready || !Number.isInteger(type) || type < 0 || type >= g.bounceWorkerCosts.length) return;
+    const quote = purchaseQuote(g.bounceWorkerCosts[type], quantity);
+    if (g.coins < quote.totalCost) return;
 
-    g.coins -= cost;
-    g.bounceWorkers.push({ id: g.nextBounceWorkerId++, type, level: 0, incomeElapsedMs: 0 });
-    g.bounceWorkerCosts[type] = Math.ceil(cost * 1.15);
+    g.coins -= quote.totalCost;
+    for (let i = 0; i < quantity; i++) {
+        g.bounceWorkers.push({ id: g.nextBounceWorkerId++, type, level: 0, incomeElapsedMs: 0 });
+    }
+    g.bounceWorkerCosts[type] = quote.nextCost;
     updateDisplay();
     updateBounceWorkers();
     save();
@@ -1074,6 +1088,11 @@ workerTabs.forEach((tab, index) => {
 
 bounceWorkerButtons.forEach((button) => {
     button.addEventListener('click', () => buyBounceWorker(Number(button.dataset.workerType)));
+});
+bounceBulkPurchaseButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+        buyBounceWorker(Number(button.dataset.bounceWorkerType), Number(button.dataset.quantity));
+    });
 });
 
 mergeButton.addEventListener('click', mergeOnePair);

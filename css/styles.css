@@ -2381,6 +2381,18 @@ body[data-rain-image] .bean-character-rain-drop {
     width: 100%;
 }
 
+.bean-bounce-offer-slot {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.bean-bounce-buy-quantity {
+    position: static;
+    justify-content: center;
+}
+
 .bean-bounce-offer {
     display: flex;
     flex-direction: column;
@@ -2388,6 +2400,7 @@ body[data-rain-image] .bean-character-rain-drop {
     justify-content: center;
     gap: 5px;
     min-height: 132px;
+    width: 100%;
     padding: 12px 8px;
     border: 1px solid #444444;
     border-radius: 8px;

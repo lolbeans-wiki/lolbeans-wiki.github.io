@@ -113,27 +113,45 @@
                 Total workers: <span id="bean-workers-total-count">0</span>
             </p>
             <div class="bean-bounce-shop" aria-label="Bean Workers">
-                <button class="bean-bounce-offer" type="button" data-worker-type="0">
-                    <img src="images/bean-worker.png" alt="">
-                    <span class="bean-bounce-offer-name">Bean Worker</span>
-                    <span class="bean-bounce-offer-rate">100 coins per bounce</span>
-                    <span class="bean-bounce-offer-owned"></span>
-                    <span class="bean-bounce-offer-cost"></span>
-                </button>
-                <button class="bean-bounce-offer bean-bounce-offer--better" type="button" data-worker-type="1">
-                    <img src="images/bean-worker.png" alt="">
-                    <span class="bean-bounce-offer-name">Better Bean Worker</span>
-                    <span class="bean-bounce-offer-rate">1,000 coins per bounce</span>
-                    <span class="bean-bounce-offer-owned"></span>
-                    <span class="bean-bounce-offer-cost"></span>
-                </button>
-                <button class="bean-bounce-offer bean-bounce-offer--sus" type="button" data-worker-type="2">
-                    <img src="images/bean-worker.png" alt="">
-                    <span class="bean-bounce-offer-name">Sus Bean Worker</span>
-                    <span class="bean-bounce-offer-rate">10,000 coins per bounce</span>
-                    <span class="bean-bounce-offer-owned"></span>
-                    <span class="bean-bounce-offer-cost"></span>
-                </button>
+                <div class="bean-bounce-offer-slot">
+                    <div class="bean-buy-quantity bean-bounce-buy-quantity" role="group" aria-label="Buy Bean Workers">
+                        <button type="button" data-bounce-worker-type="0" data-quantity="10" data-item-name="Bean Workers">10</button>
+                        <button type="button" data-bounce-worker-type="0" data-quantity="100" data-item-name="Bean Workers">100</button>
+                    </div>
+                    <button class="bean-bounce-offer" type="button" data-worker-type="0">
+                        <img src="images/bean-worker.png" alt="">
+                        <span class="bean-bounce-offer-name">Bean Worker</span>
+                        <span class="bean-bounce-offer-rate">100 coins per bounce</span>
+                        <span class="bean-bounce-offer-owned"></span>
+                        <span class="bean-bounce-offer-cost"></span>
+                    </button>
+                </div>
+                <div class="bean-bounce-offer-slot">
+                    <div class="bean-buy-quantity bean-bounce-buy-quantity" role="group" aria-label="Buy Better Bean Workers">
+                        <button type="button" data-bounce-worker-type="1" data-quantity="10" data-item-name="Better Bean Workers">10</button>
+                        <button type="button" data-bounce-worker-type="1" data-quantity="100" data-item-name="Better Bean Workers">100</button>
+                    </div>
+                    <button class="bean-bounce-offer bean-bounce-offer--better" type="button" data-worker-type="1">
+                        <img src="images/bean-worker.png" alt="">
+                        <span class="bean-bounce-offer-name">Better Bean Worker</span>
+                        <span class="bean-bounce-offer-rate">1,000 coins per bounce</span>
+                        <span class="bean-bounce-offer-owned"></span>
+                        <span class="bean-bounce-offer-cost"></span>
+                    </button>
+                </div>
+                <div class="bean-bounce-offer-slot">
+                    <div class="bean-buy-quantity bean-bounce-buy-quantity" role="group" aria-label="Buy Sus Bean Workers">
+                        <button type="button" data-bounce-worker-type="2" data-quantity="10" data-item-name="Sus Bean Workers">10</button>
+                        <button type="button" data-bounce-worker-type="2" data-quantity="100" data-item-name="Sus Bean Workers">100</button>
+                    </div>
+                    <button class="bean-bounce-offer bean-bounce-offer--sus" type="button" data-worker-type="2">
+                        <img src="images/bean-worker.png" alt="">
+                        <span class="bean-bounce-offer-name">Sus Bean Worker</span>
+                        <span class="bean-bounce-offer-rate">10,000 coins per bounce</span>
+                        <span class="bean-bounce-offer-owned"></span>
+                        <span class="bean-bounce-offer-cost"></span>
+                    </button>
+                </div>
             </div>
             <button class="bean-worker-merge" id="bean-worker-merge" type="button" disabled>Merge one pair</button>
             <div class="bean-bounce-arena" id="bean-bounce-arena" role="img" aria-label="Purchased Bean Workers bounce inside this box">
