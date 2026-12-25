@@ -7,137 +7,31 @@
     <link rel="icon" type="image/png" href="images/Screenshot%202026-12-24%20at%209.15.59%20PM.png">
     <link rel="stylesheet" href="css/styles.css?v=20261109-server-stats-v1">
     <style>
-        .youtube-tabs {
-            margin-top: 48px;
-        }
-
-        .youtube-tab[aria-selected="true"] {
-            color: #ffffff;
-            border-bottom-color: #ff0000;
-        }
-
-        .youtube-videos {
+        .youtube-content {
             width: min(1200px, 100%);
+            margin: 48px auto 0;
+            text-align: center;
         }
 
-        .youtube-posts {
-            width: min(1200px, 100%);
+        .youtube-content p {
+            font-size: clamp(2rem, 5vw, 3rem);
         }
 
-        .server-video,
-        .server-post {
-            box-sizing: border-box;
-            width: 100%;
-            margin-bottom: 20px;
-            padding: 12px;
-            border: 1px solid #333333;
-            border-radius: 6px;
-            background: #111111;
-        }
-
-        .server-post-image {
+        .youtube-image {
             display: block;
-            width: 100%;
+            width: min(280px, 100%);
             height: auto;
-        }
-
-        .server-post-date {
-            margin: 5px 0 0;
-            color: #aaaaaa;
-            font-size: 0.75rem;
-        }
-
-        .youtube-videos video {
-            display: block;
-            width: 100%;
-            height: auto;
-            aspect-ratio: 16 / 9;
-            object-fit: contain;
-            background: #000000;
-        }
-
-        .server-video-title {
-            margin: 12px 0 0;
-            font-size: 1.1rem;
-            overflow-wrap: anywhere;
-        }
-
-        .server-video-date {
-            margin: 5px 0 0;
-            color: #aaaaaa;
-            font-size: 0.875rem;
+            margin: 0 auto;
         }
     </style>
 </head>
 <body class="about-active">
     <a class="server-stats-back" href="our-server.html">Back to Our Server</a>
 
-    <div class="tab-list youtube-tabs" role="tablist" aria-label="Server sections">
-        <button id="videos-tab" class="tab-button youtube-tab" type="button" role="tab" aria-selected="true" aria-controls="videos-panel">Video's</button>
-        <button id="posts-tab" class="tab-button youtube-tab" type="button" role="tab" aria-selected="false" aria-controls="posts-panel" tabindex="-1">Posts</button>
-    </div>
-    <section id="videos-panel" class="youtube-videos" role="tabpanel" aria-labelledby="videos-tab">
-        <article class="server-video">
-            <video controls playsinline preload="metadata">
-                <source src="videos/Week 3 and 4 Report, Royal Rumble competition US LOLbeans server.mp4" type="video/mp4">
-            </video>
-            <h2 class="server-video-title">Week 3 and 4 Report, Royal Rumble competition US LOLbeans server</h2>
-            <p class="server-video-date"><time datetime="2026-12-07">December 7th 2026</time></p>
-        </article>
-        <article class="server-video">
-            <video controls playsinline preload="none">
-                <source src="videos/Week 1 & 2 Report, Royal Rumble US LOLBeans server (1).mp4" type="video/mp4">
-            </video>
-            <h2 class="server-video-title">Week 1 &amp; 2 Report, Royal Rumble US LOLBeans server</h2>
-            <p class="server-video-date"><time datetime="2026-11-16">November 16th 2026</time></p>
-        </article>
-        <article class="server-video">
-            <video controls playsinline preload="none">
-                <source src="videos/US LOLBEANS SERVER WEB TRAILER!!! (1).mp4" type="video/mp4">
-            </video>
-            <h2 class="server-video-title">US LOLBEANS SERVER WEB TRAILER!!!</h2>
-            <p class="server-video-date"><time datetime="2026-11-11">Nov 11th 2026</time></p>
-        </article>
-        <article class="server-video">
-            <video controls playsinline preload="none">
-                <source src="videos/𝗨𝗦 𝗟𝗢𝗟𝗕𝗲𝗮𝗻𝘀 𝗦𝗲𝗿𝘃𝗲𝗿   __𝗧𝗥𝗔𝗜𝗟𝗘𝗥__    𝗗𝗖 𝘀𝗲𝗿𝘃𝗲𝗿 𝗳𝗼𝗿 𝘁𝗼𝘂𝗿𝗻𝗮𝗺𝗲𝗻𝘁𝘀, 𝗳𝘂𝗻, 𝗮𝗻𝗱 𝗽𝗿𝗶.mp4" type="video/mp4">
-            </video>
-            <h2 class="server-video-title">𝗨𝗦 𝗟𝗢𝗟𝗕𝗲𝗮𝗻𝘀 𝗦𝗲𝗿𝘃𝗲𝗿 &nbsp; //𝗧𝗥𝗔𝗜𝗟𝗘𝗥// &nbsp; 𝗗𝗖 𝘀𝗲𝗿𝘃𝗲𝗿 𝗳𝗼𝗿 𝘁𝗼𝘂𝗿𝗻𝗮𝗺𝗲𝗻𝘁𝘀, 𝗳𝘂𝗻, 𝗮𝗻𝗱 𝗽𝗿𝗶𝘇𝗲𝘀</h2>
-            <p class="server-video-date"><time datetime="2026-10-05">Oct. 5th 2026</time></p>
-        </article>
+    <section class="youtube-content">
+        <p>Go visit the youtube <a href="https://www.youtube.com/@USLolbeans" target="_blank" rel="noopener noreferrer">here</a></p>
+        <img class="youtube-image" src="images/Screenshot%202026-12-25%20at%202.34.15%20AM.png" alt="Screenshot from the US Lolbeans YouTube page">
     </section>
-    <section id="posts-panel" class="youtube-posts" role="tabpanel" aria-labelledby="posts-tab" hidden>
-        <article class="server-post">
-            <img class="server-post-image" src="images/Screenshot%202026-12-09%20at%204.31.37%20PM.png" alt="US Lolbeans Server post announcing the map maniac competition, with an image of a Lolbeans map">
-            <p class="server-post-date"><time datetime="2026-12-06">December 6th</time></p>
-        </article>
-    </section>
-
-    <script>
-        const youtubeTabs = document.querySelectorAll('.youtube-tab');
-
-        youtubeTabs.forEach((tab) => {
-            tab.addEventListener('click', () => {
-                youtubeTabs.forEach((item) => {
-                    const selected = item === tab;
-                    item.setAttribute('aria-selected', String(selected));
-                    item.tabIndex = selected ? 0 : -1;
-                    document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
-                });
-            });
-        });
-
-        const serverVideos = document.querySelectorAll('#videos-panel video');
-        const videoVisibilityObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.intersectionRatio < 0.5 && !entry.target.paused) {
-                    entry.target.pause();
-                }
-            });
-        }, { threshold: 0.5 });
-
-        serverVideos.forEach((video) => videoVisibilityObserver.observe(video));
-    </script>
     <script src="js/common.js"></script>
 </body>
 </html>
